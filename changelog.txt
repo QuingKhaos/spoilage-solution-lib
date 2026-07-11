@@ -1,3 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 1.0.0
-Date: ????
+Date: 2026-07-11
+  Features:
+    - Create library for canned and frozen perishables for Spoilage Solution.
+    - Recreate canned and frozen perishables icons with new layered icons.
