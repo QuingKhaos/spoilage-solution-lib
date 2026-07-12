@@ -29,6 +29,7 @@ spoilage_solution_lib.config = {
 --- @field public tint data.Color The tint to apply to the barrel.
 --- @field public default_import_location data.SpaceLocationID The default import location for the canned perishable item.
 --- @field public spoil_result data.ItemID? The item to produce when the canned perishable item spoils. Defaults to "canned-spoilage".
+--- @field public spoil_to_trigger_result data.SpoilToTriggerResult? The trigger result to produce when the canned perishable item spoils. Defaults to nil.
 --- @field public no_spoilage boolean? Whether the canned perishable item should spoil or not. Defaults to false.
 
 --- @class SpoilageSolutionLib.FrozenPerishableDefinition
@@ -39,6 +40,7 @@ spoilage_solution_lib.config = {
 --- @field public subgroup data.ItemSubGroupID The subgroups to place the frozen perishable item in.
 --- @field public default_import_location data.SpaceLocationID The default import location for the frozen perishable item.
 --- @field public spoil_result data.ItemID? The item to produce when the frozen perishable item spoils. Defaults to "spoilage".
+--- @field public spoil_to_trigger_result data.SpoilToTriggerResult? The trigger result to produce when the frozen perishable item spoils. Defaults to nil.
 --- @field public no_spoilage boolean? Whether the frozen perishable item should spoil or not. Defaults to false.
 
 --- Build the layered icons for a canned perishable.
@@ -162,10 +164,12 @@ function spoilage_solution_lib.create_canned_item(def)
   } :set_icons(spoilage_solution_lib.build_canned_icons(def.icons, def.tint))
 
   if not def.no_spoilage then
-    item:set {
-      spoil_ticks = math.min(data.raw[def.type][def.name].spoil_ticks * spoilage_solution_lib.config.canned_modifier, spoilage_solution_lib.config.MAX_TICKS),
-      spoil_result = def.spoil_result or "canned-spoilage",
-    }
+    item:set {spoil_ticks = math.min(data.raw[def.type][def.name].spoil_ticks * spoilage_solution_lib.config.canned_modifier, spoilage_solution_lib.config.MAX_TICKS)}
+    if def.spoil_to_trigger_result then
+      item:set {spoil_to_trigger_result = def.spoil_to_trigger_result}
+    else
+      item:set {spoil_result = def.spoil_result or "canned-spoilage"}
+    end
   end
 
   item:commit()
@@ -229,10 +233,12 @@ function spoilage_solution_lib.create_frozen_item(def)
   } :set_icons(spoilage_solution_lib.build_frozen_icons(def.icons))
 
   if not def.no_spoilage then
-    item:set {
-      spoil_ticks = spoilage_solution_lib.config.freeze_stops and 0 or math.min(data.raw[def.type][def.name].spoil_ticks * spoilage_solution_lib.config.frozen_modifier, spoilage_solution_lib.config.MAX_TICKS),
-      spoil_result = def.spoil_result or "spoilage",
-}
+    item:set {spoil_ticks = spoilage_solution_lib.config.freeze_stops and 0 or math.min(data.raw[def.type][def.name].spoil_ticks * spoilage_solution_lib.config.frozen_modifier, spoilage_solution_lib.config.MAX_TICKS)}
+    if def.spoil_to_trigger_result then
+      item:set {spoil_to_trigger_result = def.spoil_to_trigger_result}
+    else
+      item:set {spoil_result = def.spoil_result or "spoilage"}
+    end
   end
 
   item:commit()
