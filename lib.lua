@@ -114,7 +114,7 @@ end
 --- @return data.IconData[] icons The layered icons for the frozen perishable item.
 function spoilage_solution_lib.build_freezing_icons(icons)
   local result = {
-    {icon = "__space-age__/graphics/icons/ice.png", icon_size = 64},
+    {icon = "__spoilage-solution-lib__/graphics/icons/ice-half.png", icon_size = 64},
   }
 
   for i = 1, #icons do
@@ -124,7 +124,7 @@ function spoilage_solution_lib.build_freezing_icons(icons)
     table.insert(result, icon)
   end
 
-  table.insert(result, {icon = "__spoilage-solution-lib__/graphics/icons/ice-top.png", icon_size = 64})
+  table.insert(result, {icon = "__spoilage-solution-lib__/graphics/icons/ice-half-open.png", icon_size = 64})
   table.insert(result, {icon = "__spoilage-solution-lib__/graphics/icons/freeze.png", icon_size = 64, scale = 0.2, shift = {12, -12}})
 
   return result
