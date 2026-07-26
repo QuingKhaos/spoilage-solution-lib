@@ -4,13 +4,13 @@
   "description": "Small library to create canned and frozen perishables for Spoilage Solution.",
   "author": "QuingKhaos",
   "homepage": "https://discord.gg/SYmkaDjFCt",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "factorio_version": "2.0",
   "dependencies": [
     "base >= 2.0.77",
     "space-age >= 2.0.77",
 
-    "khaoslib >= 1.10.0",
+    "khaoslib >= 1.17.2",
 
     "spoilage-solution-fork >= 1.2.0",
     "! spoilage-solution"
