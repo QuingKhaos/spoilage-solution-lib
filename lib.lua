@@ -1,6 +1,5 @@
 local khaoslib_item = require("__khaoslib__.prototypes.item")
 local khaoslib_recipe = require("__khaoslib__.prototypes.recipe")
-local util = require("util")
 
 --- @class SpoilageSolutionLib
 local spoilage_solution_lib = {}
@@ -55,7 +54,7 @@ function spoilage_solution_lib.build_canned_icons(icons, tint)
   }
 
   for i = 1, #icons do
-    local icon = table.deepcopy(icons[i])
+    local icon = util.table.deepcopy(icons[i])
     icon.scale = ((icon.scale == nil) and (0.5 * defines.default_icon_size / (icon.icon_size or defines.default_icon_size)) or icon.scale) * 0.5
     icon.shift = util.mul_shift(icon.shift, 0.5)
     icon.shift = util.add_shift(icon.shift, {-8, -8})
@@ -78,7 +77,7 @@ function spoilage_solution_lib.build_uncanning_icons(icons, tint)
   }
 
   for i = 1, #icons do
-    local icon = table.deepcopy(icons[i])
+    local icon = util.table.deepcopy(icons[i])
     icon.scale = ((icon.scale == nil) and (0.5 * defines.default_icon_size / (icon.icon_size or defines.default_icon_size)) or icon.scale) * 0.5
     icon.shift = util.mul_shift(icon.shift, 0.5)
     icon.shift = util.add_shift(icon.shift, {8, 8})
@@ -98,7 +97,7 @@ function spoilage_solution_lib.build_frozen_icons(icons)
   }
 
   for i = 1, #icons do
-    local icon = table.deepcopy(icons[i])
+    local icon = util.table.deepcopy(icons[i])
     icon.scale = ((icon.scale == nil) and (0.5 * defines.default_icon_size / (icon.icon_size or defines.default_icon_size)) or icon.scale) * 0.8
     icon.shift = util.mul_shift(icon.shift, 0.8)
     table.insert(result, icon)
@@ -118,7 +117,7 @@ function spoilage_solution_lib.build_freezing_icons(icons)
   }
 
   for i = 1, #icons do
-    local icon = table.deepcopy(icons[i])
+    local icon = util.table.deepcopy(icons[i])
     icon.scale = ((icon.scale == nil) and (0.5 * defines.default_icon_size / (icon.icon_size or defines.default_icon_size)) or icon.scale) * 0.8
     icon.shift = util.mul_shift(icon.shift, 0.8)
     table.insert(result, icon)
@@ -139,7 +138,7 @@ function spoilage_solution_lib.build_unfreezing_icons(icons)
   }
 
   for i = 1, #icons do
-    local icon = table.deepcopy(icons[i])
+    local icon = util.table.deepcopy(icons[i])
     icon.scale = ((icon.scale == nil) and (0.5 * defines.default_icon_size / (icon.icon_size or defines.default_icon_size)) or icon.scale) * 0.8
     icon.shift = util.mul_shift(icon.shift, 0.8)
     table.insert(result, icon)
