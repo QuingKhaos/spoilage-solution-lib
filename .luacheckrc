@@ -52,6 +52,7 @@ files["prototypes/**/*.lua"] = {
   },
 }
 
+files["lib.lua"] = files["prototypes/**/*.lua"]
 files["data*.lua"] = files["prototypes/**/*.lua"]
 files[".dev/**/data*.lua"] = files["prototypes/**/*.lua"]
 
